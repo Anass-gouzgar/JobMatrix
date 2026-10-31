@@ -64,31 +64,46 @@ export const MatrixGrid: React.FC<MatrixGridProps> = ({ state, t }) => {
     }
   };
 
+  const isRtl = state.language === 'ar';
+  const stickyColClass = isRtl ? 'sticky right-0' : 'sticky left-0';
+
   return (
     <motion.div 
       initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.4, ease: 'easeOut' }}
-      className="bg-card border border-border p-5 rounded-2xl flex flex-col gap-4 shadow-sm transition-all duration-300 w-full"
+      className="bg-card border border-border p-4 sm:p-5 rounded-2xl flex flex-col gap-3.5 shadow-xs transition-all duration-300 w-full overflow-hidden"
     >
-      <div>
-        <div className="flex items-center gap-2 mb-1">
-          <Grid className="w-4 h-4 text-primary" />
-          <h3 className="text-sm font-bold text-foreground">
-            {t.matrixTitle}
-          </h3>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <div className="flex items-center gap-2 mb-1">
+            <Grid className="w-4 h-4 text-primary" />
+            <h3 className="text-sm font-bold text-foreground">
+              {t.matrixTitle}
+            </h3>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            {t.matrixSubtitle}
+          </p>
         </div>
-        <p className="text-xs text-muted-foreground">
-          {t.matrixSubtitle}
-        </p>
+        <div className="flex items-center gap-2 text-[10px] text-muted-foreground font-medium">
+          <span className="flex items-center gap-1">
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            {t.statusApplied}
+          </span>
+          <span className="flex items-center gap-1">
+            <span className="w-2 h-2 rounded-full bg-sky-500" />
+            {t.statusViewed}
+          </span>
+        </div>
       </div>
 
-      <div className="overflow-x-auto w-full border border-border rounded-xl">
-        <table className="min-w-full divide-y divide-border text-xs">
+      <div className="overflow-x-auto w-full border border-border rounded-xl scrollbar-thin">
+        <table className="min-w-full divide-y divide-border text-xs border-collapse">
           <thead className="bg-muted font-semibold text-muted-foreground">
             <tr>
-              {/* Top-left: Toggle All */}
-              <th className="px-4 py-3 text-start border-e border-border min-w-[120px]">
+              {/* Top-left: Toggle All (Sticky) */}
+              <th className={`px-4 py-3 text-start border-e border-border min-w-[140px] ${stickyColClass} bg-muted z-20 shadow-xs`}>
                 <motion.span whileTap={{ scale: 0.96 }} className="inline-flex w-full">
                   <Button
                     variant="ghost"
@@ -125,12 +140,12 @@ export const MatrixGrid: React.FC<MatrixGridProps> = ({ state, t }) => {
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-border bg-card/40">
+          <tbody className="divide-y divide-border bg-card">
             {/* Rows (Keywords) */}
             {keywords.map((keyword) => (
-              <tr key={keyword} className="hover:bg-accent/40 transition-all">
-                {/* Row Header */}
-                <td className="px-4 py-3 font-semibold text-foreground border-e border-border text-start">
+              <tr key={keyword} className="hover:bg-accent/40 transition-colors group">
+                {/* Row Header (Sticky) */}
+                <td className={`px-4 py-3 font-semibold text-foreground border-e border-border text-start ${stickyColClass} bg-card group-hover:bg-accent/40 z-10 transition-colors shadow-xs`}>
                   <motion.span whileHover={{ scale: 1.02 }} className="inline-flex w-full">
                     <Button
                       variant="link"
@@ -148,9 +163,10 @@ export const MatrixGrid: React.FC<MatrixGridProps> = ({ state, t }) => {
                   const combId = `${keyword.toLowerCase()}_${country.geoId}`;
                   const combination = combinations.find((c) => c.id === combId);
                   const isExcluded = combination?.isExcluded ?? true;
+                  const combStatus = combination?.status;
 
                   return (
-                    <td key={country.geoId} className="px-3 py-3 text-center">
+                    <td key={country.geoId} className="px-3 py-2.5 text-center relative">
                       <div className="flex items-center justify-center gap-1.5">
                         <motion.span whileTap={{ scale: 0.8 }} className="inline-flex">
                           <Button
@@ -160,13 +176,24 @@ export const MatrixGrid: React.FC<MatrixGridProps> = ({ state, t }) => {
                             title={isExcluded ? t.selectAll : t.excludeFromScript}
                             className={`w-5 h-5 rounded border flex items-center justify-center transition-all cursor-pointer p-0 min-w-0 ${
                               !isExcluded
-                                ? 'bg-primary border-primary hover:bg-primary/95 text-primary-foreground shadow-sm'
+                                ? 'bg-primary border-primary hover:bg-primary/95 text-primary-foreground shadow-xs'
                                 : 'bg-background border-border hover:border-primary/50 text-transparent hover:text-muted-foreground'
                             }`}
                           >
                             <Check className="w-3.5 h-3.5 shrink-0 stroke-[3]" />
                           </Button>
                         </motion.span>
+
+                        {/* Status visual dot in cell */}
+                        {combination && !isExcluded && combStatus && combStatus !== 'unvisited' && (
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                              combStatus === 'applied' ? 'bg-emerald-500' : 'bg-sky-500'
+                            }`}
+                            title={combStatus === 'applied' ? t.statusApplied : t.statusViewed}
+                          />
+                        )}
+
                         {combination && (
                           <motion.span whileHover={{ scale: 1.15 }} whileTap={{ scale: 0.9 }} className="inline-flex">
                             <Button
@@ -176,7 +203,7 @@ export const MatrixGrid: React.FC<MatrixGridProps> = ({ state, t }) => {
                               title={t.openSearch}
                               className={`w-5 h-5 p-0 rounded hover:bg-accent flex items-center justify-center cursor-pointer transition-colors ${
                                 isExcluded 
-                                  ? 'text-muted-foreground/30 hover:text-muted-foreground' 
+                                   ? 'text-muted-foreground/30 hover:text-muted-foreground' 
                                   : 'text-primary hover:text-primary/80'
                               }`}
                             >

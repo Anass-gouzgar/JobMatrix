@@ -1,8 +1,11 @@
-import { useMemo } from 'react';
+import { useMemo, useEffect } from 'react';
 import { useLocalStorage } from './useLocalStorage';
 import { PRESET_COUNTRIES } from '../constants/presets';
 import type { CountryPreset } from '../constants/presets';
+import { PERSONA_PRESETS, getCountriesForPersona } from '../constants/personas';
 import type { Language } from '../constants/translations';
+import { buildShareableUrl, parseShareableUrl, clearShareUrlParams } from '../lib/urlSharing';
+import { exportCombinationsToCsv, copyUrlsToClipboard } from '../lib/exportUtils';
 
 export interface JobFilters {
   workTypes: {
@@ -19,6 +22,8 @@ export interface JobFilters {
   jobTypes: Record<string, boolean>; // e.g. 'F': true (full time), 'P': false...
 }
 
+export type CardStatus = 'unvisited' | 'viewed' | 'applied';
+
 export interface JobCombination {
   id: string;
   keyword: string;
@@ -26,6 +31,7 @@ export interface JobCombination {
   geoId: string;
   url: string;
   isExcluded: boolean;
+  status: CardStatus;
 }
 
 const DEFAULT_KEYWORDS = ['React Developer', 'Frontend Engineer'];
@@ -156,6 +162,55 @@ export function useJobMatrixState() {
     'jobmatrix_excluded',
     {}
   );
+  const [activePersonaId, setActivePersonaId] = useLocalStorage<string | null>('jobmatrix_active_persona', null);
+  const [cardStatuses, setCardStatuses] = useLocalStorage<Record<string, CardStatus>>(
+    'jobmatrix_card_statuses',
+    {}
+  );
+
+  const setCardStatus = (id: string, status: CardStatus) => {
+    setCardStatuses((prev) => ({
+      ...prev,
+      [id]: status,
+    }));
+  };
+
+  const cycleCardStatus = (id: string) => {
+    setCardStatuses((prev) => {
+      const current = prev[id] || 'unvisited';
+      const next: CardStatus =
+        current === 'unvisited' ? 'viewed' : current === 'viewed' ? 'applied' : 'unvisited';
+      return {
+        ...prev,
+        [id]: next,
+      };
+    });
+  };
+
+  // Restore state from shareable URL on first mount if query params exist
+  useEffect(() => {
+    const shared = parseShareableUrl();
+    if (shared) {
+      if (shared.keywords && shared.keywords.length > 0) {
+        setRawKeywords(shared.keywords);
+      }
+      if (shared.countries && shared.countries.length > 0) {
+        setRawCountries(shared.countries);
+      }
+      if (shared.filters) {
+        setRawFilters((prev) => ({
+          ...DEFAULT_FILTERS,
+          ...prev,
+          ...shared.filters,
+        }));
+      }
+      if (shared.activePersonaId !== undefined) {
+        setActivePersonaId(shared.activePersonaId);
+      }
+      setRawExcludedCombinations({});
+      clearShareUrlParams();
+    }
+  }, [setRawKeywords, setRawCountries, setRawFilters, setActivePersonaId, setRawExcludedCombinations]);
 
 
   // Backward compatibility migration if keywords list contains objects from custom categories
@@ -224,16 +279,31 @@ export function useJobMatrixState() {
           geoId: country.geoId,
           url,
           isExcluded: !!excludedCombinations[id],
+          status: cardStatuses[id] || 'unvisited',
         });
       });
     });
     return list;
-  }, [keywords, countries, filters, excludedCombinations]);
+  }, [keywords, countries, filters, excludedCombinations, cardStatuses]);
 
   // Derived combinations that are included for bulk execution
   const activeCombinations = useMemo(() => {
     return combinations.filter((c) => !c.isExcluded);
   }, [combinations]);
+
+  const statusCounts = useMemo(() => {
+    let applied = 0;
+    let viewed = 0;
+    let unvisited = 0;
+
+    activeCombinations.forEach((c) => {
+      if (c.status === 'applied') applied++;
+      else if (c.status === 'viewed') viewed++;
+      else unvisited++;
+    });
+
+    return { applied, viewed, unvisited };
+  }, [activeCombinations]);
 
   // Actions for keywords
   const addKeyword = (keyword: string) => {
@@ -386,15 +456,57 @@ export function useJobMatrixState() {
     });
   };
 
+  // Apply a curated 1-click persona preset
+  const applyPersona = (personaId: string) => {
+    const preset = PERSONA_PRESETS.find((p) => p.id === personaId);
+    if (!preset) return;
+
+    setKeywords(preset.keywords);
+    const targetCountries = getCountriesForPersona(preset.countryIds);
+    setCountries(targetCountries);
+    setExcludedCombinations({});
+
+    setFilters({
+      ...DEFAULT_FILTERS,
+      ...preset.filters,
+      workTypes: {
+        ...DEFAULT_FILTERS.workTypes,
+        ...(preset.filters.workTypes || {}),
+      },
+    });
+
+    setActivePersonaId(personaId);
+  };
+
   // Clear all keywords, countries, and exclusions
   const clearAllData = () => {
     setKeywords([]);
     setCountries([]);
     setExcludedCombinations({});
+    setCardStatuses({});
+    setActivePersonaId(null);
     setFilters({
       ...DEFAULT_FILTERS,
       negativeKeywords: [],
     });
+  };
+
+  // Generate and copy shareable matrix URL
+  const getShareableUrl = () => {
+    return buildShareableUrl({
+      keywords,
+      countries,
+      filters,
+      activePersonaId,
+    });
+  };
+
+  const copyShareableUrl = async (): Promise<string> => {
+    const shareUrl = getShareableUrl();
+    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(shareUrl);
+    }
+    return shareUrl;
   };
 
   // Script Generators
@@ -467,6 +579,14 @@ export function useJobMatrixState() {
     document.body.removeChild(element);
   };
 
+  const exportCsv = (filename?: string): number => {
+    return exportCombinationsToCsv(activeCombinations, filters, filename);
+  };
+
+  const copyAllActiveUrls = async (format: 'plain' | 'markdown' = 'plain'): Promise<number> => {
+    return await copyUrlsToClipboard(activeCombinations, format);
+  };
+
 
 
   return {
@@ -497,9 +617,19 @@ export function useJobMatrixState() {
     toggleExperienceLevel,
     toggleJobType,
     clearAllData,
+    activePersonaId,
+    applyPersona,
+    getShareableUrl,
+    copyShareableUrl,
     generateBashScript,
     generateWindowsScript,
     downloadScript,
+    exportCsv,
+    copyAllActiveUrls,
+    cardStatuses,
+    setCardStatus,
+    cycleCardStatus,
+    statusCounts,
   };
 }
 export type JobMatrixState = ReturnType<typeof useJobMatrixState>;

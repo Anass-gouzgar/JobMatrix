@@ -110,6 +110,75 @@ export interface Translations {
   cancelOpening: string;
   openingProgress: string;
   
+  // Persona Presets
+  personaTitle: string;
+  personaSubtitle: string;
+  applyPersonaSuccess: string;
+  applyPersonaButton: string;
+  activePersonaBadge: string;
+  
+  // Share Matrix
+  shareMatrix: string;
+  shareSuccess: string;
+  sharedMatrixLoaded: string;
+
+  // Export & Clipboard
+  exportCsv: string;
+  copyAllUrls: string;
+  exportCsvSuccess: string;
+  copyAllUrlsSuccess: string;
+
+    // Status Tracking & Filtering
+    statusLabel: string;
+    statusNew: string;
+    statusViewed: string;
+    statusApplied: string;
+    appliedCount: string;
+    viewedCount: string;
+    newCount: string;
+    statusTooltip: string;
+    statusFilterAll: string;
+    filterStatusHeading: string;
+    noStatusMatches: string;
+    showAllCards: string;
+
+    // Responsive Mobile & Extra UX
+    mobileTabFilters: string;
+    mobileTabResults: string;
+    copySingleUrl: string;
+    urlCopied: string;
+    resetFilters: string;
+    quickAddLocations: string;
+
+  // Landing Page translations
+  landingHeroBadge: string;
+  landingHeroTitle: string;
+  landingHeroTitleHighlight: string;
+  landingHeroSubtitle: string;
+  landingCtaLaunch: string;
+  landingCtaGithub: string;
+  landingFeaturesTitle: string;
+  landingFeaturesSubtitle: string;
+  landingFeature1Title: string;
+  landingFeature1Desc: string;
+  landingFeature2Title: string;
+  landingFeature2Desc: string;
+  landingFeature3Title: string;
+  landingFeature3Desc: string;
+  landingFeature4Title: string;
+  landingFeature4Desc: string;
+  landingHowItWorksTitle: string;
+  landingStep1Title: string;
+  landingStep1Desc: string;
+  landingStep2Title: string;
+  landingStep2Desc: string;
+  landingStep3Title: string;
+  landingStep3Desc: string;
+  landingBottomCtaTitle: string;
+  landingBottomCtaSubtitle: string;
+  landingNavBack: string;
+  landingNavApp: string;
+  
   // Guide translations
   guideTitle: string;
   guideSubtitle: string;
@@ -250,6 +319,75 @@ export const translations: Record<Language, Translations> = {
     cancelOpening: 'Cancel Opening',
     openingProgress: 'Opening {current} of {total} searches...',
     
+    // Persona Presets
+    personaTitle: '1-Click Role Presets',
+    personaSubtitle: 'Instantly load keywords, locations & smart filters for in-demand tech roles',
+    applyPersonaSuccess: 'Loaded preset for {name}!',
+    applyPersonaButton: 'Apply Preset',
+    activePersonaBadge: 'Active Preset',
+
+    // Share Matrix
+    shareMatrix: 'Share Matrix',
+    shareSuccess: 'Shareable matrix link copied to clipboard!',
+    sharedMatrixLoaded: 'Shared search matrix configuration loaded!',
+
+    // Export & Clipboard
+    exportCsv: 'Export CSV',
+    copyAllUrls: 'Copy URLs',
+    exportCsvSuccess: 'Downloaded CSV with {count} job searches!',
+    copyAllUrlsSuccess: 'Copied {count} search URLs to clipboard!',
+
+    // Status Tracking & Filtering
+    statusLabel: 'Status',
+    statusNew: 'New',
+    statusViewed: 'Viewed',
+    statusApplied: 'Applied',
+    appliedCount: '{count} Applied',
+    viewedCount: '{count} Viewed',
+    newCount: '{count} New',
+    statusTooltip: 'Click to cycle status: New → Viewed → Applied',
+    statusFilterAll: 'All ({count})',
+    filterStatusHeading: 'Filter by Status:',
+    noStatusMatches: 'No searches found matching "{status}"',
+    showAllCards: 'Show all searches',
+
+    // Responsive Mobile & Extra UX
+    mobileTabFilters: 'Filters & Inputs',
+    mobileTabResults: 'Search Matrix ({count})',
+    copySingleUrl: 'Copy Link',
+    urlCopied: 'Search URL copied to clipboard!',
+    resetFilters: 'Reset',
+    quickAddLocations: 'Quick Add:',
+
+    // Landing Page
+    landingHeroBadge: 'LinkedIn Job Search Automation at Scale',
+    landingHeroTitle: 'Generate 50+ Targeted LinkedIn Searches in',
+    landingHeroTitleHighlight: '10 Seconds',
+    landingHeroSubtitle: 'Stop wasting hours manually searching one country and one job title at a time. JobMatrix generates cartesian search combinations, tunes Boolean queries, and exports straight to your spreadsheet.',
+    landingCtaLaunch: 'Launch JobMatrix App',
+    landingCtaGithub: 'View on GitHub',
+    landingFeaturesTitle: 'Engineered for High-Velocity Job Seekers',
+    landingFeaturesSubtitle: 'Everything you need to turn chaotic job searching into a streamlined, high-yield pipeline.',
+    landingFeature1Title: 'Cartesian Matrix Generator',
+    landingFeature1Desc: 'Multiply N target keywords by M international locations instantly with LinkedIn-accurate GeoIDs.',
+    landingFeature2Title: 'Precision Boolean & Filters',
+    landingFeature2Desc: 'Enforce Title-Only matching, exclude keywords with NOT logic, and isolate visa sponsorship postings.',
+    landingFeature3Title: 'Application Tracking & CSV',
+    landingFeature3Desc: 'Tag searches as New, Viewed, or Applied. Export formatted CSV ready for Google Sheets, Notion, or Excel.',
+    landingFeature4Title: '1-Click Persona Presets',
+    landingFeature4Desc: 'Jumpstart with ready-made bundles for Frontend, Full-Stack, AI, Mobile, or DevOps roles in 1 click.',
+    landingHowItWorksTitle: 'How It Works',
+    landingStep1Title: 'Select Your Roles & Countries',
+    landingStep1Desc: 'Choose preset tech personas or input your custom keywords and target global country GeoIDs.',
+    landingStep2Title: 'Refine Precise Filters',
+    landingStep2Desc: 'Toggle remote/hybrid, date posted, easy apply, visa sponsorship, and experience levels.',
+    landingStep3Title: 'Execute & Track',
+    landingStep3Desc: 'Open tabs sequentially, download automated terminal scripts, or export to your Notion tracker.',
+    landingBottomCtaTitle: 'Ready to Accelerate Your Job Search?',
+    landingBottomCtaSubtitle: 'Open the interactive matrix generator now — no login or installation required.',
+    landingNavBack: 'Home',
+    landingNavApp: 'Open App',
+    
     // Guide translations
     guideTitle: 'User Guide & Tips',
     guideSubtitle: 'Master JobMatrix to accelerate your job application process.',
@@ -388,6 +526,75 @@ export const translations: Record<Language, Translations> = {
     cancelOpening: "Annuler l'ouverture",
     openingProgress: 'Ouverture de {current} sur {total} recherches...',
     
+    // Persona Presets
+    personaTitle: 'Profils Métiers en 1 Clic',
+    personaSubtitle: 'Chargez instantanément mots-clés, pays et filtres pour les profils tech recherchés',
+    applyPersonaSuccess: 'Profil {name} chargé !',
+    applyPersonaButton: 'Appliquer',
+    activePersonaBadge: 'Profil Actif',
+
+    // Share Matrix
+    shareMatrix: 'Partager la matrice',
+    shareSuccess: 'Lien de la matrice copié dans le presse-papiers !',
+    sharedMatrixLoaded: 'Configuration de matrice partagée chargée !',
+
+    // Export & Clipboard
+    exportCsv: 'Exporter CSV',
+    copyAllUrls: 'Copier URLs',
+    exportCsvSuccess: 'Fichier CSV téléchargé avec {count} recherches !',
+    copyAllUrlsSuccess: '{count} liens copiés dans le presse-papiers !',
+
+    // Status Tracking & Filtering
+    statusLabel: 'Statut',
+    statusNew: 'Nouveau',
+    statusViewed: 'Vu',
+    statusApplied: 'Postulé',
+    appliedCount: '{count} Postulés',
+    viewedCount: '{count} Vus',
+    newCount: '{count} Nouveaux',
+    statusTooltip: 'Cliquer pour changer : Nouveau → Vu → Postulé',
+    statusFilterAll: 'Tous ({count})',
+    filterStatusHeading: 'Filtrer par statut :',
+    noStatusMatches: 'Aucune recherche pour "{status}"',
+    showAllCards: 'Afficher tout',
+
+    // Responsive Mobile & Extra UX
+    mobileTabFilters: 'Filtres & Critères',
+    mobileTabResults: 'Matrice ({count})',
+    copySingleUrl: 'Copier lien',
+    urlCopied: 'Lien copié dans le presse-papiers !',
+    resetFilters: 'Réinitialiser',
+    quickAddLocations: 'Ajout rapide :',
+
+    // Landing Page
+    landingHeroBadge: 'Automatisation de recherche LinkedIn à grande échelle',
+    landingHeroTitle: 'Générez 50+ recherches d’emploi LinkedIn ciblées en',
+    landingHeroTitleHighlight: '10 Secondes',
+    landingHeroSubtitle: 'Ne perdez plus des heures à chercher manuellement un pays et un titre de poste à la fois. JobMatrix crée des combinaisons cartésiennes, optimise les requêtes booléennes et exporte directement vers vos tableurs.',
+    landingCtaLaunch: 'Lancer l’application JobMatrix',
+    landingCtaGithub: 'Voir sur GitHub',
+    landingFeaturesTitle: 'Conçu pour les chercheurs d’emploi exigeants',
+    landingFeaturesSubtitle: 'Tout ce dont vous avez besoin pour transformer votre recherche d’emploi en un processus fluide et structuré.',
+    landingFeature1Title: 'Générateur de Matrice Cartésienne',
+    landingFeature1Desc: 'Multipliez N mots-clés par M pays cibles instantanément avec les GeoIDs exacts de LinkedIn.',
+    landingFeature2Title: 'Précision Booléenne & Filtres',
+    landingFeature2Desc: 'Ciblez uniquement l’intitulé du poste, excluez les termes indésirables et filtrez le parrainage de visa.',
+    landingFeature3Title: 'Suivi des candidatures & Export CSV',
+    landingFeature3Desc: 'Marquez vos recherches comme Nouveau, Vu ou Postulé. Exportez un fichier CSV prêt pour Notion et Excel.',
+    landingFeature4Title: 'Profils Métiers en 1 Clic',
+    landingFeature4Desc: 'Démarrez instantanément avec des configurations prêtes pour Frontend, Full-Stack, IA, Mobile ou DevOps.',
+    landingHowItWorksTitle: 'Comment ça marche',
+    landingStep1Title: 'Choisissez rôles et pays',
+    landingStep1Desc: 'Sélectionnez un profil préconfiguré ou ajoutez vos propres mots-clés et pays internationaux.',
+    landingStep2Title: 'Ajustez vos filtres précis',
+    landingStep2Desc: 'Activez télétravail/hybride, date de publication, candidature simplifiée et visa sponsorship.',
+    landingStep3Title: 'Lancez et suivez',
+    landingStep3Desc: 'Ouvrez les onglets de recherche, téléchargez les scripts d’automatisation ou exportez vers Notion.',
+    landingBottomCtaTitle: 'Prêt à accélérer votre recherche d’emploi ?',
+    landingBottomCtaSubtitle: 'Accédez au générateur de matrice interactif maintenant — gratuit, sans inscription.',
+    landingNavBack: 'Accueil',
+    landingNavApp: 'Ouvrir l’App',
+    
     // Guide translations
     guideTitle: "Guide de l'utilisateur",
     guideSubtitle: 'Maîtrisez JobMatrix pour accélérer votre recherche d’emploi.',
@@ -525,6 +732,75 @@ export const translations: Record<Language, Translations> = {
     authorizedBadge: 'مصرح',
     cancelOpening: 'إلغاء الفتح',
     openingProgress: 'جاري فتح {current} من {total} عمليات بحث...',
+    
+    // Persona Presets
+    personaTitle: 'نماذج مهنية جاهزة بنقرة واحدة',
+    personaSubtitle: 'قم بتحميل الكلمات المفتاحية والدول والفلاتر المناسبة للمسار التقني فوراً',
+    applyPersonaSuccess: 'تم تحميل الملف المهني لـ {name} بنجاح!',
+    applyPersonaButton: 'تطبيق النموذج',
+    activePersonaBadge: 'النموذج النشط',
+
+    // Share Matrix
+    shareMatrix: 'مشاركة المصفوفة',
+    shareSuccess: 'تم نسخ رابط المصفوفة إلى الحافظة بنجاح!',
+    sharedMatrixLoaded: 'تم تحميل إعدادات المصفوفة المشتركة بنجاح!',
+
+    // Export & Clipboard
+    exportCsv: 'تصدير CSV',
+    copyAllUrls: 'نسخ الروابط',
+    exportCsvSuccess: 'تم تحميل ملف CSV يحتوي على {count} عملية بحث!',
+    copyAllUrlsSuccess: 'تم نسخ {count} رابط إلى الحافظة بنجاح!',
+
+    // Status Tracking & Filtering
+    statusLabel: 'الحالة',
+    statusNew: 'جديد',
+    statusViewed: 'تمت المشاهدة',
+    statusApplied: 'تم التقديم',
+    appliedCount: '{count} تم التقديم',
+    viewedCount: '{count} تمت المشاهدة',
+    newCount: '{count} جديد',
+    statusTooltip: 'انقر للتغيير: جديد ← تمت المشاهدة ← تم التقديم',
+    statusFilterAll: 'الكل ({count})',
+    filterStatusHeading: 'تصفية حسب الحالة:',
+    noStatusMatches: 'لا توجد عمليات بحث بحالة "{status}"',
+    showAllCards: 'عرض الكل',
+
+    // Responsive Mobile & Extra UX
+    mobileTabFilters: 'الفلاتر والمدخلات',
+    mobileTabResults: 'مصفوفة البحث ({count})',
+    copySingleUrl: 'نسخ الرابط',
+    urlCopied: 'تم نسخ الرابط للحافظة بنجاح!',
+    resetFilters: 'إعادة ضبط',
+    quickAddLocations: 'إضافة سريعة:',
+
+    // Landing Page
+    landingHeroBadge: 'أتمتة البحث عن وظائف LinkedIn على نطاق واسع',
+    landingHeroTitle: 'أنشئ أكثر من 50 عملية بحث دقيقة في LinkedIn خلال',
+    landingHeroTitleHighlight: '10 ثوانٍ',
+    landingHeroSubtitle: 'توقف عن إضاعة الساعات في البحث اليدوي عن وظيفة في كل دولة على حدة. جوب ماتريكس يولد مصفوفة بحث شاملة، ويضبط الاستعلامات المنطقية، ويصدرها فوراً إلى جداول البيانات.',
+    landingCtaLaunch: 'تشغيل تطبيق جوب ماتريكس',
+    landingCtaGithub: 'عرض على GitHub',
+    landingFeaturesTitle: 'مصمم خصيصاً للمحترفين الباحثين عن فرص عمل',
+    landingFeaturesSubtitle: 'كل الأدوات التي تحتاجها لتحويل عملية التقديم العشوائية إلى خطة عمل سريعة ومنظمة.',
+    landingFeature1Title: 'مولد المصفوفة الديكارتية',
+    landingFeature1Desc: 'اضرب الكلمات المفتاحية في الدول المستهدفة فوراً باستخدام معرفات GeoID الدقيقة من LinkedIn.',
+    landingFeature2Title: 'دقة استعلامات Boolean والفلاتر',
+    landingFeature2Desc: 'طابق المسمى الوظيفي بدقة، واستبعد الكلمات غير المرغوبة، واعثر على فرص رعاية التأشيرة.',
+    landingFeature3Title: 'تتبع التقديم والتصدير إلى CSV',
+    landingFeature3Desc: 'صنف عمليات البحث (جديد، تمت المشاهدة، تم التقديم) وقم بتصدير ملف CSV جاهز لـ Notion و Excel.',
+    landingFeature4Title: 'نماذج مهنية جاهزة بنقرة واحدة',
+    landingFeature4Desc: 'ابدأ فوراً باختيار نماذج معدة مسبقاً لمطوري الواجهات، الفول ستاك، الذكاء الاصطناعي، والهواتف.',
+    landingHowItWorksTitle: 'كيف تعمل الأداة',
+    landingStep1Title: 'حدد الوظائف والدول',
+    landingStep1Desc: 'اختر نموذجاً مهنياً جاهزاً أو أدخل كلماتك المفتاحية والدول المستهدفة.',
+    landingStep2Title: 'اضبط الفلاتر الذكية',
+    landingStep2Desc: 'فعل العمل عن بعد، تاريخ النشر، التقديم السهل، وفرص رعاية التأشيرة.',
+    landingStep3Title: 'انطلق وتتبع',
+    landingStep3Desc: 'افتح الروابط بالتتابع، أو حمّل ملفات التشغيل التلقائي، أو صدّر البيانات إلى جدول تتبعك.',
+    landingBottomCtaTitle: 'هل أنت مستعد لتسريع بحثك عن وظيفة؟',
+    landingBottomCtaSubtitle: 'افتح مصفوفة البحث التفاعلية الآن — مجاناً وبدون الحاجة لتسجيل الدخول.',
+    landingNavBack: 'الرئيسية',
+    landingNavApp: 'فتح التطبيق',
     
     // Guide translations
     guideTitle: 'دليل المستخدم والنصائح',

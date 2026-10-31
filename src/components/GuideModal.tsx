@@ -35,13 +35,13 @@ export const GuideModal: React.FC<GuideModalProps> = ({ isOpen, onClose, t, isRt
         className="relative w-full max-w-2xl bg-card border border-border rounded-2xl shadow-xl overflow-hidden flex flex-col max-h-[85vh] text-foreground"
       >
         {/* Header */}
-        <div className="p-6 border-b border-border flex items-start justify-between gap-4">
+        <div className="p-4 sm:p-6 border-b border-border flex items-start justify-between gap-3 sm:gap-4">
           <div>
-            <h2 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-primary" />
+            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
+              <BookOpen className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-primary" />
               {t.guideTitle}
             </h2>
-            <p className="text-xs text-muted-foreground mt-1.5">
+            <p className="text-xs text-muted-foreground mt-1 sm:mt-1.5">
               {t.guideSubtitle}
             </p>
           </div>
@@ -57,7 +57,7 @@ export const GuideModal: React.FC<GuideModalProps> = ({ isOpen, onClose, t, isRt
         </div>
 
         {/* Tab Selection */}
-        <div className="px-6 py-2 bg-muted/30 border-b border-border flex overflow-x-auto gap-1 scrollbar-none">
+        <div className="px-4 sm:px-6 py-2 bg-muted/30 border-b border-border flex overflow-x-auto gap-1 scrollbar-none">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -66,7 +66,7 @@ export const GuideModal: React.FC<GuideModalProps> = ({ isOpen, onClose, t, isRt
                 key={tab.id}
                 variant={isActive ? "default" : "ghost"}
                 onClick={() => setActiveTab(tab.id)}
-                className={`py-1.5 px-3 text-xs font-semibold rounded-lg shrink-0 flex items-center gap-1.5 cursor-pointer h-8 transition-all ${
+                className={`py-1.5 px-2.5 sm:px-3 text-xs font-semibold rounded-lg shrink-0 flex items-center gap-1.5 cursor-pointer h-8 transition-all ${
                   isActive
                     ? 'bg-primary text-primary-foreground shadow-sm'
                     : 'text-muted-foreground hover:text-foreground hover:bg-accent'
@@ -80,7 +80,7 @@ export const GuideModal: React.FC<GuideModalProps> = ({ isOpen, onClose, t, isRt
         </div>
 
         {/* Content Area */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 sm:space-y-6">
           {activeTab === 'overview' && (
             <motion.div
               initial={{ opacity: 0, x: isRtl ? 10 : -10 }}

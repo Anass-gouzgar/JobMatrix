@@ -11,7 +11,8 @@ import {
   Plus, 
   X, 
   HelpCircle, 
-  XCircle
+  XCircle,
+  RotateCcw
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -139,11 +140,24 @@ export const Sidebar: React.FC<SidebarProps> = ({ state, t }) => {
       transition={{ duration: 0.5, ease: 'easeOut' }}
       className="w-full flex flex-col gap-6 bg-card border border-border p-6 rounded-2xl transition-all duration-300 shadow-sm"
     >
-      {/* Sidebar Section Title */}
-      <div className="border-b border-border/80 pb-3">
-        <h2 className="text-sm font-bold text-foreground tracking-wide uppercase">
+      {/* Sidebar Section Title + Reset Button */}
+      <div className="border-b border-border/80 pb-3 flex items-center justify-between">
+        <h2 className="text-xs font-bold text-foreground tracking-wide uppercase">
           {t.inputsAndFiltersTitle}
         </h2>
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => {
+            state.clearAllData();
+            toast.success(t.resetFilters);
+          }}
+          title={t.resetFilters}
+          className="h-7 px-2 text-[11px] text-muted-foreground hover:text-destructive flex items-center gap-1 cursor-pointer rounded-md transition-colors"
+        >
+          <RotateCcw className="w-3 h-3" />
+          <span>{t.resetFilters}</span>
+        </Button>
       </div>
 
       {/* Keywords Section */}
@@ -264,6 +278,41 @@ export const Sidebar: React.FC<SidebarProps> = ({ state, t }) => {
           <MapPin className="w-4 h-4 text-emerald-500" />
           {t.locationsTitle}
         </h3>
+
+        {/* Quick Add popular location chips */}
+        <div className="flex flex-col gap-1.5">
+          <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide">
+            {t.quickAddLocations}
+          </span>
+          <div className="flex flex-wrap gap-1">
+            {PRESET_COUNTRIES.filter(c => 
+              ['103644278', '101165590', '101282230', '101174742', '105015875', '104305776'].includes(c.geoId)
+            ).map((preset) => {
+              const isAlreadyAdded = countries.some(c => c.geoId === preset.geoId);
+              return (
+                <button
+                  key={preset.geoId}
+                  type="button"
+                  onClick={() => {
+                    if (isAlreadyAdded) {
+                      removeCountry(preset.geoId);
+                    } else {
+                      addCountry(preset);
+                    }
+                  }}
+                  className={`inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md border transition-all cursor-pointer ${
+                    isAlreadyAdded
+                      ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-700 dark:text-emerald-400 font-semibold'
+                      : 'bg-background border-border hover:border-emerald-500/40 text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <span>{preset.flag}</span>
+                  <span>{preset.name}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         {/* Presets Select */}
         <div className="flex flex-col gap-1.5">
