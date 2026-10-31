@@ -8,7 +8,8 @@ import {
   Cpu, 
   Smartphone, 
   Cloud, 
-  Sparkles, 
+  UserCheck, 
+  Briefcase,
   Check
 } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -32,7 +33,7 @@ const getIcon = (iconName: PersonaPreset['iconName']) => {
     case 'Cloud':
       return <Cloud className="w-4 h-4 text-sky-500" />;
     default:
-      return <Sparkles className="w-4 h-4 text-primary" />;
+      return <Briefcase className="w-4 h-4 text-primary" />;
   }
 };
 
@@ -57,7 +58,7 @@ export const PersonaSelector: React.FC<PersonaSelectorProps> = ({ state, t }) =>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
-            <Sparkles className="w-3.5 h-3.5 text-primary" />
+            <UserCheck className="w-3.5 h-3.5 text-primary" />
           </div>
           <div>
             <h2 className="text-xs sm:text-sm font-bold text-foreground tracking-tight flex items-center gap-2">

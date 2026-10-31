@@ -9,7 +9,7 @@ import { toast } from 'sonner';
 import { 
   ExternalLink, 
   Layers, 
-  Sparkles, 
+  Info, 
   Terminal, 
   Monitor,
   Grid,
@@ -431,7 +431,7 @@ export const MainPanel: React.FC<MainPanelProps> = ({ state, t }) => {
           transition={{ delay: 0.1 }}
           className="flex items-start gap-2.5 bg-accent/40 border border-border p-3.5 rounded-xl text-xs text-muted-foreground leading-normal"
         >
-          <Sparkles className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+          <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" />
           <span>{t.scriptWarning}</span>
         </motion.div>
       )}

@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Translations } from '../constants/translations';
 import { 
-  Sparkles, 
+  Rocket, 
   ArrowRight, 
   ArrowLeft, 
   SlidersHorizontal, 
@@ -126,7 +126,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ t, isRtl, onLaunchApp 
           transition={{ duration: 0.5 }}
           className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-semibold mb-5 sm:mb-6 shadow-xs"
         >
-          <Sparkles className="w-3.5 h-3.5 animate-pulse" />
+          <Rocket className="w-3.5 h-3.5" />
           <span>{t.landingHeroBadge}</span>
         </motion.div>
 
@@ -388,7 +388,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ t, isRtl, onLaunchApp 
       <section className="w-full max-w-5xl mx-auto px-2">
         <div className="relative overflow-hidden p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-card via-card to-primary/10 border border-border text-center flex flex-col items-center shadow-lg shadow-black/5">
           <div className="w-12 h-12 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center mb-4">
-            <Sparkles className="w-6 h-6 text-primary" />
+            <Rocket className="w-6 h-6 text-primary" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight max-w-lg">
             {t.landingBottomCtaTitle}
